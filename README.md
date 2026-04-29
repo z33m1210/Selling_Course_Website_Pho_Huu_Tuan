@@ -88,6 +88,34 @@ The platform is distributed without default seed data to ensure a clean slate fo
 
 ---
 
+## 💳 Payment Integration (OnePay Sandbox)
+This project is integrated with the **OnePay Vietnam** payment gateway (Sandbox mode) for simulating course purchases.
+
+### Setup Requirements
+Other developers pulling this code must configure their own `.env` file in the `backend` directory. 
+1. **Copy the Template**: `cp .env.example .env`
+2. **Required Variables**:
+   - `ONEPAY_MERCHANT_ID`: Your Sandbox Merchant ID (Default: `TESTONEPAY`)
+   - `ONEPAY_ACCESS_CODE`: Your Sandbox Access Code (Default: `6BEB2546`)
+   - `ONEPAY_HASH_KEY`: Your Sandbox Secure Secret (Default: `6D0870CDE5F24F34F3915FB0045120DB`)
+   - `ONEPAY_PAYMENT_URL`: `https://mtf.onepay.vn/vpcpay/vpcpay.op`
+   - `ONEPAY_RETURN_URL`: `http://localhost:5000/api/payments/callback`
+
+### Testing Credentials
+To successfully simulate a payment in the sandbox environment:
+- **Card Type**: International (Visa/Mastercard)
+- **Card Number**: `4111 1111 1111 1111`
+- **Expiry Date**: `1226` (or any future date)
+- **CVV**: `123`
+- **OTP**: `123456`
+
+### Integration Architecture
+1. **Signature Security**: Uses **HMAC-SHA256** hashing with alphabetical parameter sorting.
+2. **Atomic Enrollment**: Transactions are processed within a Prisma `$transaction` to ensure courses are only granted if the payment fulfillment is successful.
+3. **Redirect Logic**: Supports `localhost` and `127.0.0.1` environments via configurable environment variables.
+
+---
+
 ## 🛠 Tech Stack
 - **Frontend**: Vite, Vanilla JS, CSS (Stitch Design System)
 - **Backend**: Node.js, Express, Prisma ORM

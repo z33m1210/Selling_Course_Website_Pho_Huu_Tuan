@@ -156,24 +156,16 @@ async function handleCheckout() {
         });
 
         if (response.success) {
-            // Save purchase data for the success page
-            const session = Auth.getSession();
-            const firstItem = checkoutItems[0];
-            sessionStorage.setItem('last_purchase', JSON.stringify({
-                customerName: session ? `${session.firstName} ${session.lastName}`.trim() : 'Valued Customer',
-                courseTitle: firstItem ? firstItem.title : 'Your Course'
-            }));
-
-            // Clear cart
+            // Clear cart immediately as we're redirecting to a payment gateway
             Cart.clear();
 
-            // 2. Redirect Path Handling (MoMo or Local)
-            const redirectPath = response.redirectUrl || response.payUrl;
-            if (redirectPath) {
-                window.location.href = redirectPath;
+            // 2. Redirect to OnePay Portal
+            if (response.redirectUrl) {
+                window.location.href = response.redirectUrl;
             } else {
-                // Fallback if no redirect is provided
-                window.location.href = '../profile/';
+                alert('Payment gateway unavailable. Please try again.');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
             }
         } else {
             alert(response.message || 'Payment failed. Please try again.');

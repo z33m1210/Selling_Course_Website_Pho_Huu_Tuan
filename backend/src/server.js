@@ -67,6 +67,25 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log('✅ Prisma connected to database');
+  
+  // OnePay Environment Check
+  const onePayVars = [
+    'ONEPAY_MERCHANT_ID',
+    'ONEPAY_ACCESS_CODE',
+    'ONEPAY_HASH_KEY',
+    'ONEPAY_PAYMENT_URL',
+    'ONEPAY_RETURN_URL'
+  ];
+  
+  console.log('--- OnePay Configuration Check ---');
+  onePayVars.forEach(v => {
+    if (process.env[v]) {
+      console.log(`✅ ${v} is loaded`);
+    } else {
+      console.log(`❌ ${v} is MISSING`);
+    }
+  });
+  console.log('---------------------------------');
 });
 
 module.exports = app;

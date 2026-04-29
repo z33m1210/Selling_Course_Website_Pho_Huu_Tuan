@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed - BandPath IELTS</title>
+    <link rel="stylesheet" href="../../order-completed/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    <style>
+        .success-card {
+            border-top: 8px solid #ef4444;
+        }
+        .fail-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .btn-primary.fail-btn {
+            background: #ef4444;
+        }
+        .btn-primary.fail-btn:hover {
+            background: #dc2626;
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="head-start">
+            <div class="logo" onclick="window.location.href='../../'" style="cursor:pointer">
+                <img src="../../logo (1).png">
+                <span>BandPath</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="success-container">
+        <div class="success-card">
+            <div class="fail-icon">⚠️</div>
+            <h1 style="color: #1e293b;">Payment Not Completed</h1>
+            <p class="subtitle">We couldn't process your payment. This could be due to a canceled transaction, insufficient funds, or a temporary connection issue.</p>
+            
+            <div class="fulfillment-notice" style="background: #fef2f2; border-color: #fecaca;">
+                <div class="notice-icon">❌</div>
+                <div class="notice-text">
+                    <strong style="color: #991b1b;">Transaction Failed</strong>
+                    <p style="color: #b91c1c;">No charges were made to your account. You can safely try the checkout process again.</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="window.location.href='../../checkout/'" class="btn-primary fail-btn">Try Again</button>
+                <button onclick="window.location.href='../../'" class="btn-secondary" style="color: #ef4444; border-color: #ef4444;">Return Home</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-info">
+            <div class="footer-intro">
+                <div class="footer-logo">
+                    <img src="../../logo (1).png" alt="Logo">
+                    <span>BandPath</span>
+                </div>
+                <p>Advanced IELTS preparation platform.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
